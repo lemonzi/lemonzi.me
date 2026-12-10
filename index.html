@@ -7,6 +7,7 @@
   <title>Quim Llimona</title>
   <meta name="description" content="Quim Llimona — Music Technology Engineer, Violinist, and Researcher.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -21,20 +22,21 @@
           <div class="site-title"><a class="brand-mark" href="./"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
           <p class="site-description">Music Technology Student and Researcher</p>
         </div>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-          Menu
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <span>Menu</span>
         </button>
       </div>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <ul>
-        <li><a href="./" aria-current="page">About</a></li>
-        <li><a href="projects/">Projects</a></li>
-        <li><a href="publications/">Publications</a></li>
-        <li><a href="photography/">Photography</a></li>
-        <li><a href="music/">Music</a></li>
-        <li><a href="resume/">Resume</a></li>
-        <li><a href="blog/">Blog</a></li>
-        <li><a href="contact/">Contact</a></li>
+          <li><a href="./" aria-current="page">About</a></li>
+          <li><a href="projects/">Projects</a></li>
+          <li><a href="publications/">Publications</a></li>
+          <li><a href="photography/">Photography</a></li>
+          <li><a href="music/">Music</a></li>
+          <li><a href="resume/">Resume</a></li>
+          <li><a href="blog/">Blog</a></li>
+          <li><a href="contact/">Contact</a></li>
         </ul>
       </nav>
       <footer class="sidebar-footer">
@@ -47,12 +49,23 @@
         <h1 class="page-title">About</h1>
       </header>
       <article class="prose">
-<div class="about-layout">
-<img class="about-portrait" src="assets/uploads/2013/01/dsc_9562-tall.jpg" alt="Portrait of Quim Llimona" width="1069" height="2000" fetchpriority="high">
-<p>I am a cross-disciplinary student, although I like to define myself as a Music Technology Engineer that can play the violin.</p>
-<p>I started my Music studies when I was 5, and I started programming computers when I was 8. Since then, I've been looking for a way to merge this fields that somehow structured my life.</p>
-<p>After many years of experimenting, hacking and building things at home, I am finally getting into it. I recently got a Bachelor's in Music, another one in Audiovisual Systems Engineering, a Master's in Mathematical Modelling, and a lot of experience from the great people at Google, Telefónica, Universitat Pompeu Fabra's Music Technology Group, the Lawrence Berkeley National Laboratory, and McGill University's Music Technology Department in Montréal, where I am currently pursuing a Master's in Music Technology.</p>
-<p>Fun fact: Llimona, my last name, means <i>lemon</i> in Catalan. That's where my nickname comes from.</p>
+<div class="about-hero">
+  <div class="about-portrait-wrap">
+  <img class="about-portrait" src="assets/uploads/2013/01/dsc_9562-tall.jpg" alt="Portrait of Quim Llimona" width="1069" height="2000" fetchpriority="high">
+</div>
+  <div class="about-bio">
+    <p>I am a cross-disciplinary student, although I like to define myself as a Music Technology Engineer that can play the violin.</p>
+    <p>I started my Music studies when I was 5, and I started programming computers when I was 8. Since then, I've been looking for a way to merge this fields that somehow structured my life.</p>
+    <p>After many years of experimenting, hacking and building things at home, I am finally getting into it. I recently got a Bachelor's in Music, another one in Audiovisual Systems Engineering, a Master's in Mathematical Modelling, and a lot of experience from the great people at Google, Telefónica, Universitat Pompeu Fabra's Music Technology Group, the Lawrence Berkeley National Laboratory, and McGill University's Music Technology Department in Montréal, where I am currently pursuing a Master's in Music Technology.</p>
+    <aside class="about-funfact"><strong>Fun fact:</strong> Llimona, my last name, means <i>lemon</i> in Catalan. That's where my nickname comes from.</aside>
+  </div>
+</div>
+<div class="quick-links">
+  <a class="pill-btn primary" href="projects/">Explore Projects &rarr;</a>
+  <a class="pill-btn" href="publications/">Publications</a>
+  <a class="pill-btn" href="photography/">Photography</a>
+  <a class="pill-btn" href="music/">Music</a>
+  <a class="pill-btn" href="resume/">Resume</a>
 </div>
       </article>
       <footer class="mobile-footer">

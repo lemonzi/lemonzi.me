@@ -1,7 +1,7 @@
 /* ==========================================================================
-   lemonzi.me — Lightweight Vanilla JS
-   1. Accessible mobile navigation toggle
-   2. Native <dialog> lightbox for photo galleries and slideshows
+   lemonzi.me — Lightweight Vanilla JS (v2)
+   1. Compact sticky mobile navigation toggle
+   2. Responsive native <dialog> lightbox for photo masonry & galleries
    ========================================================================== */
 
 (() => {
@@ -41,11 +41,13 @@
       </div>
       <div class="lightbox-bar">
         <p class="lightbox-caption"></p>
-        <span class="lightbox-counter"></span>
-        <div class="lightbox-controls">
-          <button type="button" class="lightbox-btn" data-action="prev" aria-label="Previous image">← Prev</button>
-          <button type="button" class="lightbox-btn" data-action="next" aria-label="Next image">Next →</button>
-          <button type="button" class="lightbox-btn" data-action="close" aria-label="Close image viewer">Close ✕</button>
+        <div class="lightbox-meta-controls">
+          <span class="lightbox-counter"></span>
+          <div class="lightbox-controls">
+            <button type="button" class="lightbox-btn" data-action="prev" aria-label="Previous image">&larr; Prev</button>
+            <button type="button" class="lightbox-btn" data-action="next" aria-label="Next image">Next &rarr;</button>
+            <button type="button" class="lightbox-btn" data-action="close" aria-label="Close image viewer">Close &times;</button>
+          </div>
         </div>
       </div>
     </div>
@@ -68,6 +70,7 @@
     imgEl.src = item.src;
     imgEl.alt = item.alt || item.caption || "";
     captionEl.textContent = item.caption || "";
+    captionEl.hidden = !item.caption;
     counterEl.textContent = activeItems.length > 1 ? `${activeIndex + 1} / ${activeItems.length}` : "";
     const multi = activeItems.length > 1;
     prevBtn.hidden = !multi;
@@ -102,11 +105,8 @@
   nextBtn.addEventListener("click", () => step(1));
   closeBtn.addEventListener("click", () => dialog.close());
 
-  // Backdrop click fallback for browsers without closedby="any"
   dialog.addEventListener("click", (e) => {
-    if (e.target === dialog) {
-      dialog.close();
-    }
+    if (e.target === dialog) dialog.close();
   });
 
   dialog.addEventListener("keydown", (e) => {

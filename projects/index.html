@@ -7,6 +7,7 @@
   <title>Projects — Quim Llimona</title>
   <meta name="description" content="Music technology, violin acoustics, robotics, hardware hacks, and software projects by Quim Llimona.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -21,29 +22,21 @@
           <div class="site-title"><a class="brand-mark" href="../"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
           <p class="site-description">Music Technology Student and Researcher</p>
         </div>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-          Menu
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <span>Menu</span>
         </button>
       </div>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <ul>
-        <li><a href="../">About</a></li>
-        <li><a href="../projects/" aria-current="page">Projects</a>
-        <ul class="nav-sub">
-          <li><a href="../projects/violin/">Violin research</a></li>
-          <li><a href="../projects/repovizz/">repovizz</a></li>
-          <li><a href="../projects/hackathons/">Hackathons</a></li>
-          <li><a href="../projects/pure-data/">Pure Data</a></li>
-          <li><a href="../projects/theremidi/">Theremidi</a></li>
-          <li><a href="../projects/hacks/">Hacks</a></li>
-          <li><a href="../projects/coursework/">Coursework</a></li>
-        </ul></li>
-        <li><a href="../publications/">Publications</a></li>
-        <li><a href="../photography/">Photography</a></li>
-        <li><a href="../music/">Music</a></li>
-        <li><a href="../resume/">Resume</a></li>
-        <li><a href="../blog/">Blog</a></li>
-        <li><a href="../contact/">Contact</a></li>
+          <li><a href="../">About</a></li>
+          <li><a href="../projects/" aria-current="page">Projects</a></li>
+          <li><a href="../publications/">Publications</a></li>
+          <li><a href="../photography/">Photography</a></li>
+          <li><a href="../music/">Music</a></li>
+          <li><a href="../resume/">Resume</a></li>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="../contact/">Contact</a></li>
         </ul>
       </nav>
       <footer class="sidebar-footer">
@@ -56,15 +49,60 @@
         <h1 class="page-title">Projects</h1>
       </header>
       <article class="prose">
-<p>Don't leave without checking my <a href="https://github.com/lemonzi">GitHub</a> profile—there's a lot of code up there.</p>
-<div class="project-list">
-  <a class="project-card" href="../projects/violin/"><h2>Violin research</h2><p>Studying bowed strings and violin acoustics, playability, and performance gestures since 2014.</p></a>
-  <a class="project-card" href="../projects/repovizz/"><h2>repovizz</h2><p>A web platform for remote multimodal data storage, browsing, annotation, and visualization built at the Music Technology Group (UPF).</p></a>
-  <a class="project-card" href="../projects/hackathons/"><h2>Hackathons</h2><p>Selected hacks and award-winning prototypes built at Music Hack Days, McHacks, WearHacks, and WIPJam.</p></a>
-  <a class="project-card" href="../projects/pure-data/"><h2>Pure Data Tools</h2><p>Open-source Pure Data libraries for 3D vector math (3pD), networked GUI sync (autoSync), and controllers.</p></a>
-  <a class="project-card" href="../projects/theremidi/"><h2>Theremidi</h2><p>A robot that plays an actual theremin from any MIDI input, built as an end-of-high-school project.</p></a>
-  <a class="project-card" href="../projects/hacks/"><h2>Hacks &amp; Gadgets</h2><p>Hardware experiments built with Arduino and Raspberry Pi—Satellite Laser Gun, RGB LED strips, and Bluetooth Remote Recorder.</p></a>
-  <a class="project-card" href="../projects/coursework/"><h2>Coursework</h2><p>Selected academic projects, lab reports, slide decks, and technical articles.</p></a>
+<p>A selection of research, hardware hacks, and open-source tools—see my <a href="https://github.com/lemonzi">GitHub profile</a> for even more code.</p>
+<div class="project-grid">
+  <a class="project-card" href="../projects/violin/">
+    <div class="project-card-media"><img src="../assets/thumbs/2014/09/violins.webp" alt="Violins with motion-capture markers" width="800" height="450" loading="lazy"></div>
+    <div class="project-card-body">
+      <span class="project-card-kicker">Research · 2014–2017</span>
+      <h2><span>Violin Research</span><span class="arrow" aria-hidden="true">&rarr;</span></h2>
+      <p>Studying bowed strings, violin acoustics, playability metrics, and performance gestures.</p>
+    </div>
+  </a>
+  <a class="project-card" href="../projects/theremidi/">
+    <div class="project-card-media"><img src="../assets/thumbs/2013/01/dscn8629.webp" alt="Theremidi robotic theremin setup" width="800" height="450" loading="lazy"></div>
+    <div class="project-card-body">
+      <span class="project-card-kicker">Robotics · Hardware</span>
+      <h2><span>Theremidi</span><span class="arrow" aria-hidden="true">&rarr;</span></h2>
+      <p>A robot that plays an actual theremin from any MIDI input, built as an end-of-high-school project.</p>
+    </div>
+  </a>
+  <a class="project-card" href="../projects/hacks/">
+    <div class="project-card-media"><img src="../assets/thumbs/2013/01/2013-01-08-17-59-48.webp" alt="Custom Arduino RGB LED strip controller" width="800" height="450" loading="lazy"></div>
+    <div class="project-card-body">
+      <span class="project-card-kicker">Arduino · Raspberry Pi</span>
+      <h2><span>Hacks &amp; Gadgets</span><span class="arrow" aria-hidden="true">&rarr;</span></h2>
+      <p>Hardware builds including a Satellite Laser Gun, dual-channel RGB LED strip driver, and Bluetooth Remote Recorder.</p>
+    </div>
+  </a>
+  <a class="project-card" href="../projects/repovizz/">
+    <div class="project-card-body">
+      <span class="project-card-kicker">Web Platform · UPF</span>
+      <h2><span>repoVizz</span><span class="arrow" aria-hidden="true">&rarr;</span></h2>
+      <p>Remote multimodal data storage, 3D motion-capture visualization, and real-time collaborative browsing at the Music Technology Group.</p>
+    </div>
+  </a>
+  <a class="project-card" href="../projects/hackathons/">
+    <div class="project-card-body">
+      <span class="project-card-kicker">Prototypes · 2011–2016</span>
+      <h2><span>Hackathons</span><span class="arrow" aria-hidden="true">&rarr;</span></h2>
+      <p>Award-winning weekend builds from Music Hack Days, McHacks, WearHacks, and MWC WIPJam.</p>
+    </div>
+  </a>
+  <a class="project-card" href="../projects/pure-data/">
+    <div class="project-card-body">
+      <span class="project-card-kicker">Open Source · Pd</span>
+      <h2><span>Pure Data Tools</span><span class="arrow" aria-hidden="true">&rarr;</span></h2>
+      <p>Libraries for 3D vector math (3pD), networked GUI synchronization (autoSync), and gestural controllers.</p>
+    </div>
+  </a>
+  <a class="project-card" href="../projects/coursework/">
+    <div class="project-card-body">
+      <span class="project-card-kicker">Academic · PDFs</span>
+      <h2><span>Coursework</span><span class="arrow" aria-hidden="true">&rarr;</span></h2>
+      <p>Selected final projects, lab reports, slide decks, and technical articles across signal processing and ML.</p>
+    </div>
+  </a>
 </div>
       </article>
       <footer class="mobile-footer">

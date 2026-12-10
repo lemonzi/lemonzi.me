@@ -7,6 +7,7 @@
   <title>Resume — Quim Llimona</title>
   <meta name="description" content="Curriculum vitae and experience of Quim Llimona.">
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -21,20 +22,21 @@
           <div class="site-title"><a class="brand-mark" href="../"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
           <p class="site-description">Music Technology Student and Researcher</p>
         </div>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-          Menu
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <span>Menu</span>
         </button>
       </div>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <ul>
-        <li><a href="../">About</a></li>
-        <li><a href="../projects/">Projects</a></li>
-        <li><a href="../publications/">Publications</a></li>
-        <li><a href="../photography/">Photography</a></li>
-        <li><a href="../music/">Music</a></li>
-        <li><a href="../resume/" aria-current="page">Resume</a></li>
-        <li><a href="../blog/">Blog</a></li>
-        <li><a href="../contact/">Contact</a></li>
+          <li><a href="../">About</a></li>
+          <li><a href="../projects/">Projects</a></li>
+          <li><a href="../publications/">Publications</a></li>
+          <li><a href="../photography/">Photography</a></li>
+          <li><a href="../music/">Music</a></li>
+          <li><a href="../resume/" aria-current="page">Resume</a></li>
+          <li><a href="../blog/">Blog</a></li>
+          <li><a href="../contact/">Contact</a></li>
         </ul>
       </nav>
       <footer class="sidebar-footer">
@@ -47,85 +49,122 @@
         <h1 class="page-title">Resume</h1>
       </header>
       <article class="prose">
-<p><a class="pdf-banner" href="../assets/uploads/2017/09/resume_public.pdf">Download PDF version &rarr;</a></p>
-<nav class="jump-nav" aria-label="Resume sections">
-  <span>Jump to:</span>
-  <a href="#interests">Interests</a>
-  <a href="#professional-experience">Experience</a>
-  <a href="#education">Education</a>
-  <a href="#awards">Awards</a>
-  <a href="#leadership-and-volunteering">Leadership</a>
-</nav>
-<h2 id="interests">Interests</h2>
+<div class="cv-toolbar">
+  <nav class="cv-jump-links" aria-label="Resume sections">
+    <a href="#interests">Interests</a>
+    <a href="#professional-experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#awards">Awards</a>
+    <a href="#leadership-and-volunteering">Leadership</a>
+  </nav>
+  <a class="pill-btn primary" href="../assets/uploads/2017/09/resume_public.pdf">Download PDF &darr;</a>
+</div>
+<h2 class="cv-section-heading" id="interests">Interests</h2>
 <p>Machine Perception, Acoustics, Deep Learning.</p>
-<h2 id="professional-experience">Professional Experience</h2>
-<h4 id="google"><strong>Google</strong></h4>
-<p><i>Software Engineer</i><br>
-Zurich, Switzerland<br>
-<em>September 2017 - Present</em></p>
-<h4 id="voctro"><strong>Voctro Labs</strong></h4>
-<p><i>Software Engineer</i><br>
-Barcelona, Spain<br>
-<em>January 2017 - July 2017</em></p>
-<p>Consultancy work in Deep Learning.</p>
-<h4 id="mcgill-ta"><strong>McGill University, Department of Music Research</strong></h4>
-<p><i>Research and Teaching Assistant</i><br>
-Montreal, Canada<br>
-<em>April 2014 – June 2014,  May 2015 – July 2015,  November 2015 – August 2017</em></p>
-<p>Member of the Computational Acoustic Modeling Laboratory (CAML) and the Centre for Interdisciplinary Research in Music Media and Technology (CIRMMT). Working on the study of bowed strings, including a collaboration with MUSMAP, the Marie Curie IOF action led by Esteban Maestre.</p>
+<h2 class="cv-section-heading" id="professional-experience">Professional Experience</h2>
+<div class="cv-entry" id="google">
+  <div class="cv-entry-head">
+    <h3>Google</h3>
+    <span class="cv-dates">September 2017 – Present</span>
+  </div>
+  <p class="cv-sub"><em>Software Engineer</em> &middot; Zurich, Switzerland</p>
+  
+</div>
+<div class="cv-entry" id="voctro">
+  <div class="cv-entry-head">
+    <h3>Voctro Labs</h3>
+    <span class="cv-dates">January 2017 – July 2017</span>
+  </div>
+  <p class="cv-sub"><em>Software Engineer</em> &middot; Barcelona, Spain</p>
+  <p>Consultancy work in Deep Learning.</p>
+</div>
+<div class="cv-entry" id="mcgill-ta">
+  <div class="cv-entry-head">
+    <h3>McGill University, Department of Music Research</h3>
+    <span class="cv-dates">April 2014 – June 2014,  May 2015 – July 2015,  November 2015 – August 2017</span>
+  </div>
+  <p class="cv-sub"><em>Research and Teaching Assistant</em> &middot; Montreal, Canada</p>
+  <p>Member of the Computational Acoustic Modeling Laboratory (CAML) and the Centre for Interdisciplinary Research in Music Media and Technology (CIRMMT). Working on the study of bowed strings, including a collaboration with MUSMAP, the Marie Curie IOF action led by Esteban Maestre.</p>
 <p>TA for MUMT 306, Music and Audio Computing I, in Fall 2016. This course teaches the fundamentals of the MIDI and OSC protocols, and introduces the students to MaxMSP, Arduino, C++, and the RtMidi library.</p>
-<h4 id="google-internship"><strong>Google, Research</strong></h4>
-<p><i>Software Engineering Intern</i><br>
-Mountain View, CA<br>
-<em>May 2016 - September 2016</em></p>
-<p>Developed novel audio analysis methods with the Machine Perception team.</p>
-<h4 id="telefonica"><strong>Telefónica Digital, R&amp;D Department</strong></h4>
-<p><i>Research Engineer (intern)</i><br>
-Barcelona, Spain<br>
-<em>November 2014 – May 2015</em></p>
-<p>Implemented a production-ready multi-corpus speech recognition system with the Kaldi framework powered by Deep Neural Networks, including the provision of documentation, benchmarks, and training to the team.</p>
-<h4><strong>Lawrence Berkeley National Laboratory, Engineering Division</strong></h4>
-<p><em>Software Engineer (intern)</em><br>
-Berkeley, California, USA<br>
-<em>July 2013 – September 2013</em></p>
-<p>Deployed a private GitLab version control server for the group. Designed and implemented a front-end for running and plotting data generated by a Linear Accelerator simulator. Designed and implemented a framework using BackboneJS, NodeJS, Redis, and C for concurrent data streaming and visualization, as an experimental monitoring tool for the particle accelerators in the laboratory.</p>
-<h4 id="universitat-pompeu-fabra-music-technology-group"><strong>Universitat Pompeu Fabra, Music Technology Group</strong></h4>
-<p><em>Research Assistant / Web Developer</em><br>
-Barcelona, Spain<br>
-<em>March 2012 – July 2014</em></p>
-<p>Initially part of the EU ICT-FET SIEMPRE project team (http://www.infomus.org/siempre/), where I worked on client-side development of Repovizz, a framework for remote storage, browsing, annotation, and exchange of multi-modal data. I designed and implemented its 3D visualizer and the collaborative browsing mode. From there, I became a core maintainer of the system, and participated in the design and architecture of the next version.</p>
+</div>
+<div class="cv-entry" id="google-internship">
+  <div class="cv-entry-head">
+    <h3>Google, Research</h3>
+    <span class="cv-dates">May 2016 – September 2016</span>
+  </div>
+  <p class="cv-sub"><em>Software Engineering Intern</em> &middot; Mountain View, CA</p>
+  <p>Developed novel audio analysis methods with the Machine Perception team.</p>
+</div>
+<div class="cv-entry" id="telefonica">
+  <div class="cv-entry-head">
+    <h3>Telefónica Digital, R&amp;amp;D Department</h3>
+    <span class="cv-dates">November 2014 – May 2015</span>
+  </div>
+  <p class="cv-sub"><em>Research Engineer (intern)</em> &middot; Barcelona, Spain</p>
+  <p>Implemented a production-ready multi-corpus speech recognition system with the Kaldi framework powered by Deep Neural Networks, including the provision of documentation, benchmarks, and training to the team.</p>
+</div>
+<div class="cv-entry">
+  <div class="cv-entry-head">
+    <h3>Lawrence Berkeley National Laboratory, Engineering Division</h3>
+    <span class="cv-dates">July 2013 – September 2013</span>
+  </div>
+  <p class="cv-sub"><em>Software Engineer (intern)</em> &middot; Berkeley, California, USA</p>
+  <p>Deployed a private GitLab version control server for the group. Designed and implemented a front-end for running and plotting data generated by a Linear Accelerator simulator. Designed and implemented a framework using BackboneJS, NodeJS, Redis, and C for concurrent data streaming and visualization, as an experimental monitoring tool for the particle accelerators in the laboratory.</p>
+</div>
+<div class="cv-entry" id="universitat-pompeu-fabra-music-technology-group">
+  <div class="cv-entry-head">
+    <h3>Universitat Pompeu Fabra, Music Technology Group</h3>
+    <span class="cv-dates">March 2012 – July 2014</span>
+  </div>
+  <p class="cv-sub"><em>Research Assistant / Web Developer</em> &middot; Barcelona, Spain</p>
+  <p>Initially part of the EU ICT-FET SIEMPRE project team (<a href="http://www.infomus.org/siempre/">infomus.org/siempre</a>), where I worked on client-side development of Repovizz, a framework for remote storage, browsing, annotation, and exchange of multi-modal data. I designed and implemented its 3D visualizer and the collaborative browsing mode. From there, I became a core maintainer of the system, and participated in the design and architecture of the next version.</p>
 <p>I later did some research on violin performance and physical modeling as part of the MUSMAP project team, as part of my Bachelor's thesis.</p>
-<h2 id="education">Education</h2>
-<h4 id="mcgill"><strong>McGill University</strong></h4>
-<p><em>MA in Music Technology</em><br>
-Montreal, Canada<br>
-<em>September 2015 - Present</em></p>
-<p>Graduate seminars on Computational Acoustic Modeling, Timbre Perception and Cognition, Time-Frequency Distributions, and Machine Learning.</p>
-<h4 id="uab"><strong>Universitat Autònoma de Barcelona</strong></h4>
-<p><em>MSc. in Mathematical Modeling for Science and Engineering</em><br>
-Barcelona, Spain<br>
-<em>September 2014 - July 2015</em></p>
-<p>Multidisciplinary Master's Program by the Mathematics department that offers a combination of heterogeneous parallel programming, differential equations, and stochastic modeling.</p>
-<h4 id="upf"><strong>Universitat Pompeu Fabra</strong></h4>
-<p><em>BSc. in Audiovisual Systems Engineering</em><br>
-Barcelona, Spain<br>
-<em>September 2010 - July 2014</em></p>
-<p>A mix of Computer Science and Electrical Engineering that targets the development of novel multimedia systems.</p>
+</div>
+<h2 class="cv-section-heading" id="education">Education</h2>
+<div class="cv-entry" id="mcgill">
+  <div class="cv-entry-head">
+    <h3>McGill University</h3>
+    <span class="cv-dates">September 2015 – Present</span>
+  </div>
+  <p class="cv-sub"><em>MA in Music Technology</em> &middot; Montreal, Canada</p>
+  <p>Graduate seminars on Computational Acoustic Modeling, Timbre Perception and Cognition, Time-Frequency Distributions, and Machine Learning.</p>
+</div>
+<div class="cv-entry" id="uab">
+  <div class="cv-entry-head">
+    <h3>Universitat Autònoma de Barcelona</h3>
+    <span class="cv-dates">September 2014 – July 2015</span>
+  </div>
+  <p class="cv-sub"><em>MSc. in Mathematical Modeling for Science and Engineering</em> &middot; Barcelona, Spain</p>
+  <p>Multidisciplinary Master's Program by the Mathematics department that offers a combination of heterogeneous parallel programming, differential equations, and stochastic modeling.</p>
+</div>
+<div class="cv-entry" id="upf">
+  <div class="cv-entry-head">
+    <h3>Universitat Pompeu Fabra</h3>
+    <span class="cv-dates">September 2010 – July 2014</span>
+  </div>
+  <p class="cv-sub"><em>BSc. in Audiovisual Systems Engineering</em> &middot; Barcelona, Spain</p>
+  <p>A mix of Computer Science and Electrical Engineering that targets the development of novel multimedia systems.</p>
 <p>Projects on audio, image and video processing and coding, machine learning, convex optimization, 3D audio, acoustics, optics, data structures, operating systems and neuroscience, among others.</p>
-<h4 id="esmuc"><strong>Escola Superior de Música de Catalunya (ESMUC)</strong></h4>
-<p><em>BA in Music, Sonology track</em><br>
-Barcelona, Spain<br>
-<em>September 2009 – September 2014</em></p>
-<p>A music degree with generalist music-related training and a focus on the study of sound: sound recording, acoustics, synthesizers, novel interactive systems, and digital instruments.</p>
+</div>
+<div class="cv-entry" id="esmuc">
+  <div class="cv-entry-head">
+    <h3>Escola Superior de Música de Catalunya (ESMUC)</h3>
+    <span class="cv-dates">September 2009 – September 2014</span>
+  </div>
+  <p class="cv-sub"><em>BA in Music, Sonology track</em> &middot; Barcelona, Spain</p>
+  <p>A music degree with generalist music-related training and a focus on the study of sound: sound recording, acoustics, synthesizers, novel interactive systems, and digital instruments.</p>
 <p>Projects on music history and theory, composition, ear training, aesthetics, sound engineering, digital musical interfaces, sound synthesis, philosophy of science, pedagogy, music business and world music, among others.</p>
 <p>Jazz Violin (with Prof. Oriol Saña) and Chamber Music lessons.</p>
-<h4 id="summer-courses"><strong>Summer courses</strong></h4>
-<ul>
+</div>
+<div class="cv-entry" id="summer-courses">
+  <h3>Summer courses</h3>
+  <ul>
 	<li>Multimedia Information and Signal Processing, Aalborg University, Denmark (2012)</li>
 	<li>Intensive Program on Electronic Music, Cosenza Conservatory, Italy (2011)</li>
 	<li>Massive open online course on Artificial Intelligence at <a href="http://ai-class.com">http://ai-class.com</a> (2011)</li>
 </ul>
-<h2 id="awards">Awards</h2>
+</div>
+<h2 class="cv-section-heading" id="awards">Awards</h2>
 <ul>
 	<li><em>WearHacks</em> Montreal 2015, Best use of the Myo Armband and Best use of the Nuance NLU API</li>
 	<li>Schulich Scholar ($20k excellence scholarship across 2 years of study)</li>
@@ -137,7 +176,7 @@ Barcelona, Spain<br>
 	<li>National Math Contest, top 100 over 4k, 2006</li>
 	<li>National Writing Contest, 7th classified, 2005</li>
 </ul>
-<h2 id="leadership-and-volunteering">Leadership and volunteering</h2>
+<h2 class="cv-section-heading" id="leadership-and-volunteering">Leadership and volunteering</h2>
 <ul>
 	<li>Systems support at the <em>International Symposium on Musical Acoustics</em> 2017.</li>
 	<li>Technical supervisor and co-organizer of the <em>Barcelona Fiddle Congress</em> 2013.</li>
@@ -146,8 +185,8 @@ Barcelona, Spain<br>
 	<li>Main technician at the <em>Symposium on Music Pedagogy</em> 2012, ESMUC, Barcelona, Spain.</li>
 	<li>Instructor of the Laptop Orchestra Workshop at the <em>Pure Data Conference</em> 2011, Bauhaus University, Weimar, Germany.</li>
 	<li>Staff at the <em>Sound and Music Computing Conference</em> 2010, Barcelona, Spain.</li>
-	<li><em>Barcelona Laptop Orchestra</em> core member, active performer, active developer 2009-2012.</li>
-	<li>Violinist at several nationally acclaimed orchestras, including JONC, 2009-2015.</li>
+	<li><em>Barcelona Laptop Orchestra</em> core member, active performer, active developer 2009 – 2012.</li>
+	<li>Violinist at several nationally acclaimed orchestras, including JONC, 2009 – 2015.</li>
 </ul>
       </article>
       <footer class="mobile-footer">

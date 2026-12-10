@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Hacks — Quim Llimona</title>
+  <title>Hacks &amp; Gadgets — Quim Llimona</title>
   <meta name="description" content="From time to time, a small hardware project comes over. I like to prototype with a barebones Arduino soldered on a breadboard. These are some examples: Sat">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -21,29 +22,21 @@
           <div class="site-title"><a class="brand-mark" href="../../"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
           <p class="site-description">Music Technology Student and Researcher</p>
         </div>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-          Menu
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <span>Menu</span>
         </button>
       </div>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <ul>
-        <li><a href="../../">About</a></li>
-        <li><a href="../../projects/" class="is-ancestor">Projects</a>
-        <ul class="nav-sub">
-          <li><a href="../../projects/violin/">Violin research</a></li>
-          <li><a href="../../projects/repovizz/">repovizz</a></li>
-          <li><a href="../../projects/hackathons/">Hackathons</a></li>
-          <li><a href="../../projects/pure-data/">Pure Data</a></li>
-          <li><a href="../../projects/theremidi/">Theremidi</a></li>
-          <li><a href="../../projects/hacks/" aria-current="page">Hacks</a></li>
-          <li><a href="../../projects/coursework/">Coursework</a></li>
-        </ul></li>
-        <li><a href="../../publications/">Publications</a></li>
-        <li><a href="../../photography/">Photography</a></li>
-        <li><a href="../../music/">Music</a></li>
-        <li><a href="../../resume/">Resume</a></li>
-        <li><a href="../../blog/">Blog</a></li>
-        <li><a href="../../contact/">Contact</a></li>
+          <li><a href="../../">About</a></li>
+          <li><a href="../../projects/" class="is-ancestor">Projects</a></li>
+          <li><a href="../../publications/">Publications</a></li>
+          <li><a href="../../photography/">Photography</a></li>
+          <li><a href="../../music/">Music</a></li>
+          <li><a href="../../resume/">Resume</a></li>
+          <li><a href="../../blog/">Blog</a></li>
+          <li><a href="../../contact/">Contact</a></li>
         </ul>
       </nav>
       <footer class="sidebar-footer">
@@ -52,9 +45,10 @@
     </header>
 
     <main id="main-content" class="site-main">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../projects/">Projects</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Hacks</span></nav>
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../projects/">Projects</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Hacks &amp; Gadgets</span></nav>
+      <nav class="subpage-pills" aria-label="Projects"><a href="../../projects/violin/">Violin Research</a><a href="../../projects/repovizz/">repoVizz</a><a href="../../projects/hackathons/">Hackathons</a><a href="../../projects/pure-data/">Pure Data Tools</a><a href="../../projects/theremidi/">Theremidi</a><a href="../../projects/hacks/" aria-current="page">Hacks &amp; Gadgets</a><a href="../../projects/coursework/">Coursework</a></nav>
       <header class="page-header">
-        <h1 class="page-title">Hacks</h1>
+        <h1 class="page-title">Hacks &amp; Gadgets</h1>
       </header>
       <article class="prose">
 <p>From time to time, a small hardware project comes over. I like to prototype with a barebones Arduino soldered on a breadboard. These are some examples:</p>
@@ -66,7 +60,7 @@
 <figure class="media-figure"><a href="../../assets/uploads/2013/01/2013-01-08-17-59-48.jpg"><img src="../../assets/uploads/2013/01/2013-01-08-17-59-48.jpg" alt="christmas_lights" width="2000" height="1500" loading="lazy"></a></figure>
 <h2>Remote Recorder</h2>
 <p>A friend of mine composed a musical work where he would walk around with a microphone and sample sounds to be played live. He wanted a remote that could trigger the recording, stop it, change the recording buffer and volume, and show the active buffer and the input level. So, he contacted me. I designed one that works with Arduino plus some components that allow having a lot of LED's, and connects to the computer with Bluetooth. It's not finished yet, but here are some pics of it:</p>
-<div class="photo-gallery gallery-wide" data-gallery>
+<div class="photo-gallery" data-gallery>
     <figure class="gallery-item">
       <button type="button" class="gallery-trigger" data-full="../../assets/uploads/2013/01/2013-01-08-18-03-26.jpg" data-caption="" aria-label="View full size: 2013-01-08 18.03.26">
         <img src="../../assets/thumbs/2013/01/2013-01-08-18-03-26.webp" alt="2013-01-08 18.03.26" width="800" height="600">
@@ -79,7 +73,7 @@
     </figure>
     <figure class="gallery-item">
       <button type="button" class="gallery-trigger" data-full="../../assets/uploads/2013/01/dscn9446.jpg" data-caption="" aria-label="View full size: DSCN9446">
-        <img src="../../assets/thumbs/2013/01/dscn9446.webp" alt="DSCN9446" width="800" height="600" loading="lazy">
+        <img src="../../assets/thumbs/2013/01/dscn9446.webp" alt="DSCN9446" width="800" height="600">
       </button>
     </figure>
 </div>

@@ -7,6 +7,7 @@
   <title>Javascript Event Loop — Quim Llimona</title>
   <meta name="description" content="I went to a meetup yesterday and there was a bit of confusion about how Javascript asynchronous code work and how to deal with it. When people read about a">
   <link rel="icon" type="image/svg+xml" href="../../../../assets/favicon.svg">
+  <link rel="icon" href="../../../../favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -21,20 +22,21 @@
           <div class="site-title"><a class="brand-mark" href="../../../../"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
           <p class="site-description">Music Technology Student and Researcher</p>
         </div>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-          Menu
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <span>Menu</span>
         </button>
       </div>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <ul>
-        <li><a href="../../../../">About</a></li>
-        <li><a href="../../../../projects/">Projects</a></li>
-        <li><a href="../../../../publications/">Publications</a></li>
-        <li><a href="../../../../photography/">Photography</a></li>
-        <li><a href="../../../../music/">Music</a></li>
-        <li><a href="../../../../resume/">Resume</a></li>
-        <li><a href="../../../../blog/" class="is-ancestor">Blog</a></li>
-        <li><a href="../../../../contact/">Contact</a></li>
+          <li><a href="../../../../">About</a></li>
+          <li><a href="../../../../projects/">Projects</a></li>
+          <li><a href="../../../../publications/">Publications</a></li>
+          <li><a href="../../../../photography/">Photography</a></li>
+          <li><a href="../../../../music/">Music</a></li>
+          <li><a href="../../../../resume/">Resume</a></li>
+          <li><a href="../../../../blog/" class="is-ancestor">Blog</a></li>
+          <li><a href="../../../../contact/">Contact</a></li>
         </ul>
       </nav>
       <footer class="sidebar-footer">
