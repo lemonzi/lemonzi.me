@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>The UNIX Directory Structure — Quim Llimona</title>
+  <meta name="description" content="I considered myself as familiar with Linux. I wouldn&#x27;t say proficient, but I can get around it, compile stuff, and so. I thought that really getting into i">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <div class="site-title"><a class="brand-mark" href="/"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
+          <p class="site-description">Music Technology Student and Researcher</p>
+        </div>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+      </div>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="/">About</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/publications/">Publications</a></li>
+        <li><a href="/photography/">Photography</a></li>
+        <li><a href="/music/">Music</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/blog/" class="is-ancestor">Blog</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <footer class="sidebar-footer">
+        <p>&copy; Quim Llimona &middot; lemonzi.me</p>
+      </footer>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">The UNIX Directory Structure</span></nav>
+      <header class="page-header">
+        <h1 class="page-title">The UNIX Directory Structure</h1>
+        <div class="post-meta"><time datetime="2013-07-07">July 7, 2013</time><span class="tag-list"><span class="tag">SysAdmin</span><span class="tag">Technical</span></span></div>
+      </header>
+      <article class="prose">
+<p>I considered myself as familiar with Linux. I wouldn't say proficient, but I can get around it, compile stuff, and so. I thought that really getting into it was a matter of spending many hours hacking around. But the Startup Engineering course from Coursera has shown me that there are many basic things to learn, and that some of them are not that hard to catch up.</p>
+<p>One of the things that has amazed me the most is the Unix Filesystem, which I'm gonna summarize here. It turns out that is doesn't only make sense, but it's great from a SysAdmin perspective.</p>
+<p>So, we have a root directory everything hangs from, the famous <code>/</code>. A bunch of directories should hang from it. Remember that "hanging" doesn't necessarily mean that the files are one inside the other physically. After all, on the disk everything is sequential. As we will see, some of the folders are actually virtual and represent entities that can be thought of as files.</p>
+<p>Most of the directories contain system files, which were created when installing the OS and are only read during normal operation. Some examples are: <b><code>/bin</code></b> (binaries required at boot time: <code>ls</code>, <code>cp</code>...), <b><code>/sbin</code></b> (binaries required at boot time run by administrators: mount...) or <b><code>/lib</code></b>.</p>
+<p>Some directories can be classified as "virtual", because they represent things other than traditional files: <b><code>/dev</code></b> (access to devices), <b><code>/proc</code></b> (access to processes). There is also <b><code>/tmp</code></b>, that contains temporary files wiped out during reboots. Two other of them, <b><code>/mount</code></b> and <b><code>/mnt</code></b>, contain mount points to other disks. That is, they actually point to files, but these files are in an external hard drive, or in a USB stick. Is here where disk images are mounted as well, and this can happen while installing certain software packages.</p>
+<p>The most known is <b><code>/home</code></b>, where every user owns a subfolder only accessible by him and by the administrators and where he puts all the documents into.</p>
+<p>The interesting part comes with <code>/var</code>, <code>/usr</code>, <code>/etc</code> and <code>/opt</code>. <b><code>/var</code></b> contains variable files, that is, files that vary a lot, such as caches or logs. There is also <code>/var/tmp</code>, which contains long-term temporary files that won't get erased on reboot. It looks like databases tend to be stored in <code>/etc</code>, obeying to a priority rule: information in /var is not very prioritary (logs are only accessed from time to time and nothing happens if one is lost), whereas information in <code>/etc</code> is very important, as we'll see in a moment.</p>
+<p><b><code>/etc</code></b> contains "other stuff", and in typical scenarios that means system-wide configuration files. They don't vary a lot, are not part of the core OS and are not part of any program. Keeping them separate form the binaries allows an easy upgrade of packages without breaking the fine-tuning.</p>
+<p>The trickiest one is <b><code>/usr</code></b>. Before anything, it comes from user but it's got no obvious relation. if the root directory is the first layer of the executable part of the system, <code>/usr</code> would be the second one. It has <code>/usr/bin</code>, <code>/usr/sbin</code>, <code>/usr/lib</code>, and they contain programs that are part of the distribution but aren't really needed. For instance, inside <code>/usr/lib</code> is where one would find python, perl, ruby...</p>
+<p><code>/usr</code> has one very special child, <b><code>/usr/local</code></b>. This directory is initially empty, and is where the administrator can place links to other executables in order to make them available system-wide. They are usually organized in <code>/usr/local/bin</code>, etc. This would be a third layer of executable stuff.</p>
+<p>And last but no least, <b><code>/opt</code></b> contains software packages that are too complex or too big to be inside <code>/usr</code>; for instance, the Tomcat Java web engine. Notice that the binaries of these packages need to be either linked to <code>/usr/local/bin</code> or added to the PATH.</p>
+<p>If the machine is a server, <code>/home</code> would be typically be very small, and instead a <b><code>/srv</code></b> directory would hold all files to be served over the network (or to be interpreted when a request is received).</p>
+<p>Does all of this make sense to you? It does for me, and I think that it separates very well the assets in terms of priority, importance and acces type. This allows a lot of optimizations if the system is big. For instance, since <code>/var</code> is rewritten a lot of times it makes sense to mount it on a disk that has a very high write speed. <code>/etc</code>, on the other side, doesn't need that write speed, but it's important to make sure that data won't get corrupted; the same applies for <code>/home</code>. If I had to choose two directories for making backups or placing a RAID, it would be these two. <code>/tmp</code>, for instance, is usually physically located at the RAM, instead of at the disk.</p>
+      </article>
+      <footer class="mobile-footer">
+        <p>&copy; Quim Llimona &middot; lemonzi.me</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

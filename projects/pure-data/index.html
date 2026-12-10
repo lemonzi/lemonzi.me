@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Pure Data — Quim Llimona</title>
+  <meta name="description" content="Here are some Pure Data libraries I built to make my life easier. I&#x27;ve made them open-source; feel free to fork them on GitHub. 3pD [ github ] 3pD is a lib">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <div class="site-title"><a class="brand-mark" href="/"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
+          <p class="site-description">Music Technology Student and Researcher</p>
+        </div>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+      </div>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="/">About</a></li>
+        <li><a href="/projects/" class="is-ancestor">Projects</a>
+        <ul class="nav-sub">
+          <li><a href="/projects/violin/">Violin research</a></li>
+          <li><a href="/projects/repovizz/">repovizz</a></li>
+          <li><a href="/projects/hackathons/">Hackathons</a></li>
+          <li><a href="/projects/pure-data/" aria-current="page">Pure Data</a></li>
+          <li><a href="/projects/theremidi/">Theremidi</a></li>
+          <li><a href="/projects/hacks/">Hacks</a></li>
+          <li><a href="/projects/coursework/">Coursework</a></li>
+        </ul></li>
+        <li><a href="/publications/">Publications</a></li>
+        <li><a href="/photography/">Photography</a></li>
+        <li><a href="/music/">Music</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <footer class="sidebar-footer">
+        <p>&copy; Quim Llimona &middot; lemonzi.me</p>
+      </footer>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/projects/">Projects</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Pure Data</span></nav>
+      <header class="page-header">
+        <h1 class="page-title">Pure Data</h1>
+      </header>
+      <article class="prose">
+<p>Here are some Pure Data libraries I built to make my life easier. I've made them open-source; feel free to fork them on GitHub.</p>
+<h2>3pD [ <a href="http://github.com/lemonzi/3pD">github</a> ]</h2>
+<p>3pD is a library for working with 3-dimensional vectors. It implements a lot of common vector operations, some matrix stuff and some complex operations very handy when dealing with gestural controllers, such as extrapolation of planes or lines from a set of points. It also has got some very basic GUI objects to control and visualize what's going on with the data.</p>
+<h2>autoSync [ <a href="http://github.com/lemonzi/autoSync">github</a> ]</h2>
+<p>autoSync is a library that wraps the default Pure Data GUI objects into abstractions that are automatically synchronized over the net to any other object from the library created with the same tag. The communication is controlled by creating stations that establish local or remote links.</p>
+<h2>MTCF-keys</h2>
+<p>A very flexible piano keyboard interface for the MTCF framework. Made in collaboration with Marcel Farrés. Not available yet, because the code needs some cleaning...</p>
+      </article>
+      <footer class="mobile-footer">
+        <p>&copy; Quim Llimona &middot; lemonzi.me</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

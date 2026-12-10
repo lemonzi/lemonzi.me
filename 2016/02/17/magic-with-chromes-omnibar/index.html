@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Magic with Chrome&#x27;s Omnibar — Quim Llimona</title>
+  <meta name="description" content="It&#x27;s been a while since I last posted here (2 years!), but I&#x27;ve decided to try to post more often. I&#x27;ll probably migrate to another platform soon (from Wor">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <div class="site-title"><a class="brand-mark" href="/"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
+          <p class="site-description">Music Technology Student and Researcher</p>
+        </div>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+      </div>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="/">About</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/publications/">Publications</a></li>
+        <li><a href="/photography/">Photography</a></li>
+        <li><a href="/music/">Music</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/blog/" class="is-ancestor">Blog</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <footer class="sidebar-footer">
+        <p>&copy; Quim Llimona &middot; lemonzi.me</p>
+      </footer>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Magic with Chrome&#x27;s Omnibar</span></nav>
+      <header class="page-header">
+        <h1 class="page-title">Magic with Chrome&#x27;s Omnibar</h1>
+        <div class="post-meta"><time datetime="2016-02-17">February 17, 2016</time><span class="tag-list"><span class="tag">Technical</span><span class="tag">browser</span><span class="tag">chrome</span><span class="tag">lifehack</span><span class="tag">productivity</span><span class="tag">search</span></span></div>
+      </header>
+      <article class="prose">
+<p>It's been a while since I last posted here (2 years!), but I've decided to try to post more often. I'll probably migrate to another platform soon (from Wordpress to Jekyll, probably), so that should help a bit.</p>
+<p>There's a "hack" on Chrome that I've been using for the last months and that I find amazing: setting Google's Feeling Lucky search mode as the default search engine on Chrome's Omnibar. This will also work with any other browser that supports setting a custom search engine (so, almost all of them).</p>
+<p>As you will know, the Omnibar (a.k.a. navigation or search bar) allows entering both URLs to websites and search queries. Here's a neat trick: if the default search engine is Feeling Lucky, when you enter a search term it will redirect you to the most likely answer if it's confident enough about it, else it will just open the regular Google Search page. Cases where this is amazing: visiting websites without typing the full URL (ok, we already got that from the auto-search in a most visited URLs list), finding answers to questions in i.e. StackOverflow at light speed, pasting titles of academic papers and getting them in PDF directly... you name it!</p>
+<p>Here's how to do it: go to Chrome settings, click on the search engine manager, and edit one of them (why isn't there an "add" button?) to read:</p>
+<pre role="region" aria-label="Code snippet" tabindex="0"><code>{google:baseURL}search?ie={inputEncoding}&amp;q=%s&amp;btnI=</code></pre>
+<p>It's all about this "btnI" parameter. Name it however you want, and set it as the default search engine. Feels like magic! If you are not using Chrome, you can use:</p>
+<pre role="region" aria-label="Code snippet" tabindex="0"><code>https://google.com/search?q=%s&amp;btnI=</code></pre>
+<p>Now, a last tip: for cases in which you need a full list of options, take your good old Google search engine and set its trigger (the middle column) to something short, like a comma. That way, when you focus the Omnibar (Cmd+L or Ctrl-L), you can trigger a regular Google search by pressing comma and space, followed by the search term. I also have additional shortcuts with mnemonics like v+comma for Youtube videos, m+comma for Google Maps, etc., although I never remember to use them.</p>
+<p>Have fun!</p>
+      </article>
+      <footer class="mobile-footer">
+        <p>&copy; Quim Llimona &middot; lemonzi.me</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

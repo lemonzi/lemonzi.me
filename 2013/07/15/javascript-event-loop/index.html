@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Javascript Event Loop — Quim Llimona</title>
+  <meta name="description" content="I went to a meetup yesterday and there was a bit of confusion about how Javascript asynchronous code work and how to deal with it. When people read about a">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-top">
+        <div>
+          <div class="site-title"><a class="brand-mark" href="/"><span class="brand-dot" aria-hidden="true"></span><span>Quim Llimona</span></a></div>
+          <p class="site-description">Music Technology Student and Researcher</p>
+        </div>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+      </div>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+        <li><a href="/">About</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/publications/">Publications</a></li>
+        <li><a href="/photography/">Photography</a></li>
+        <li><a href="/music/">Music</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/blog/" class="is-ancestor">Blog</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <footer class="sidebar-footer">
+        <p>&copy; Quim Llimona &middot; lemonzi.me</p>
+      </footer>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Javascript Event Loop</span></nav>
+      <header class="page-header">
+        <h1 class="page-title">Javascript Event Loop</h1>
+        <div class="post-meta"><time datetime="2013-07-15">July 15, 2013</time><span class="tag-list"><span class="tag">Javascript</span><span class="tag">Technical</span></span></div>
+      </header>
+      <article class="prose">
+<p>I went to a meetup yesterday and there was a bit of confusion about how Javascript asynchronous code work and how to deal with it. When people read about asynchronous code, they tend to think of threads being dispatched, and code being interrupted with callbacks. This leads to the well-known concurrency management issues, and one has to create locks, and all that sort of things.</p>
+<p>With Javascript (and any single threaded event-looped system), things are a bit different. Code runs in uninterrupted "bursts". There is an event queue, and each burst corresponds to one event on the queue being processed. And the "event loop" is an infinite loop that keeps popping events from the queue as they arrive and running their associated bursts, or callbacks. On the browser things get a little bit more complicated because of the rendering loop, but this mental model is still valid.</p>
+<p>What is an event? We are talking about low-level events here. It's not those nice <code>.on()</code> events, although the library implementing them can force a new low-level event to be created instead of just calling the callback. Some examples of low-level events are timers, network connections, disk I/O or user input.</p>
+<p>The important thing here is that in order to keep the app responsive, the bursts should be as small as possible, because nothing will be processed until the previous burst has finished. In nodeJS, I/O, for instance, is natively split in separate bursts, which is great. One burst calls I/O, and then we can carry on processing others while we wait for the response, which will trigger another burst. We can even have separate bursts for chunks of data being read or written.</p>
+<p>What happens if the main script has a chunk of code which is very slow (let's say, because it runs an iterative algorithm that takes a while to complete)? The whole app is going to slow down because of this, and there is no way to put it in a separate thread. The answer is easy: run each iteration of the algorithm in a separate burst, or at least the whole chunk in its own burst. The first thing that a code needs in order to become a burst is to be a separate function. Then, instead of calling the function, call a low-level event dispatcher; for instance, set a timer that will fire in 0 milliseconds. This will defer the execution of the function until another burst.</p>
+<p>The tricky thing here is that there might be another events on the queue, so you can't guarantee when the code will actually run. That's why you should supply a callback, and call it at the end of the slow function.</p>
+<p>Notice that the slow function is not a low-level event by itself; the event is the timer, which has got a callback (the same way as we provide one to the slow function) that will run within the same burst.</p>
+      </article>
+      <footer class="mobile-footer">
+        <p>&copy; Quim Llimona &middot; lemonzi.me</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
